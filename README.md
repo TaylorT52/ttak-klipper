@@ -20,7 +20,7 @@ Config and notes for my Ender 3: moving from Marlin to Klipper, with a Pi camera
 |---|---|
 | Probe offset (nozzle → probe) | X −45, Y 0 |
 | Z offset | about −2.50 (tuned live with babystep; check `M851`) |
-| E-steps | 93 (stock; Klipper `rotation_distance` ≈ 34.4) |
+| E-steps | **135** (calibrated; it was the `M92 E135` in the old Cura start code). Klipper `rotation_distance: 23.704`. Stock 93 under-extrudes about 30%. |
 | Mesh | 5×5 bilinear, probe area X15–190, Y30–205 (Y10 fails at the front edge) |
 | Bed | Trammed 2026-12-17: **clockwise from above raises a corner** (~0.35 mm/turn). Mesh spread ~1.2 mm, mostly a dip in the middle. |
 
@@ -35,7 +35,8 @@ Config and notes for my Ender 3: moving from Marlin to Klipper, with a Pi camera
 
 ## Gotchas
 
-- Cura's start G-code must have `M420 S1` right after `G28` and **no** `G29`, `M502` or `M92`.
+- Under Klipper, Cura's start G-code is just `PRINT_START BED=... EXTRUDER=...` and the end G-code is `PRINT_END`. The extruder calibration (135 steps/mm) lives in `printer.cfg`, not in Cura.
+- If first layers won't stick even with the nozzle close, suspect under-extrusion before the Z offset. Raise Flow to 150% in Mainsail as a quick test.
 - With USB plugged in, the board stays powered from the Pi or laptop. Unplug USB before flashing firmware from SD.
 - Firmware flashes only from an SD file whose name hasn't been used before.
 - Give printer SD files short, unique names (for example `FLAT1.GCO`). Similar long names got mixed up, so the printer opened the wrong file.
